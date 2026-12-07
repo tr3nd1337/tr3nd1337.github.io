@@ -1,0 +1,132 @@
+/* tr3nd — report archive theme */
+:root {
+    color-scheme: dark;
+    --bg: #080b10;
+    --surface: #101720;
+    --surface-light: #151f2b;
+    --border: #263445;
+    --text: #e5edf5;
+    --muted: #91a0b2;
+    --accent: #38e89b;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.75;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+a:hover { color: #8affc5; }
+
+.shell {
+    width: min(1120px, 92%);
+    margin-inline: auto;
+}
+
+header, nav {
+    background: rgba(16, 23, 32, .95);
+    border-bottom: 1px solid var(--border);
+}
+
+main {
+    padding-top: 55px;
+    padding-bottom: 80px;
+}
+
+h1, h2, h3 {
+    color: #f2f7fc;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    letter-spacing: -1.5px;
+}
+
+h2 {
+    margin-top: 55px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+p, li { color: #b7c4d2; }
+
+.brand { color: var(--accent); }
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    color: var(--muted);
+}
+
+.callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.muted-note { color: var(--muted); }
+
+section { margin-bottom: 45px; }
+
+pre, code {
+    background: #111a25;
+    color: #8affc5;
+    border-radius: 6px;
+}
+
+pre {
+    padding: 20px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+}
+
+code { padding: 2px 5px; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    color: var(--accent);
+    background: var(--surface);
+}
+
+::selection {
+    background: var(--accent);
+    color: #07110c;
+}
+
+/* Keep report content readable on narrow screens */
+@media (max-width: 700px) {
+    main { padding-top: 32px; }
+    h1 { font-size: 2.2rem; }
+    table { display: block; overflow-x: auto; }
+}

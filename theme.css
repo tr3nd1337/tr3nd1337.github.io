@@ -1,132 +1,216 @@
-/* tr3nd — report archive theme */
+
+/* =========================================
+   tr3nd — ULTRAVIOLET THEME
+   ========================================= */
+
 :root {
-    color-scheme: dark;
-    --bg: #080b10;
-    --surface: #101720;
-    --surface-light: #151f2b;
-    --border: #263445;
-    --text: #e5edf5;
-    --muted: #91a0b2;
-    --accent: #38e89b;
+    --bg: #090711;
+    --panel: #130e1b;
+    --panel2: #1b1325;
+    --line: #49345f;
+    --text: #f0e8f7;
+    --muted: #c4b4d4;
+    --soft: #9582a5;
+    --green: #c084fc;
+    --green-dim: #9d5ce6;
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
+/* Main background */
 body {
-    margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(90deg, rgba(192,132,252,.025) 1px, transparent 1px),
+        linear-gradient(rgba(192,132,252,.025) 1px, transparent 1px),
+        radial-gradient(ellipse at 80% 8%, rgba(147,51,234,.16), transparent 38%);
     color: var(--text);
-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    line-height: 1.75;
 }
 
-a {
-    color: var(--accent);
-    text-decoration: none;
-}
-a:hover { color: #8affc5; }
-
-.shell {
-    width: min(1120px, 92%);
-    margin-inline: auto;
+/* Navigation */
+.topbar {
+    background: rgba(9,7,17,.95);
+    border-bottom: 1px solid #49345f;
 }
 
-header, nav {
-    background: rgba(16, 23, 32, .95);
-    border-bottom: 1px solid var(--border);
+.mark {
+    border-color: #9d5ce6;
+    color: #c084fc;
 }
 
-main {
-    padding-top: 55px;
-    padding-bottom: 80px;
+nav a,
+.github-link {
+    color: #c4b4d4;
 }
 
-h1, h2, h3 {
-    color: #f2f7fc;
-    line-height: 1.25;
+.github-link {
+    border-color: #68458a;
 }
 
-h1 {
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    letter-spacing: -1.5px;
+nav a:hover,
+.github-link:hover {
+    color: #e0b7ff;
 }
 
-h2 {
-    margin-top: 55px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
+/* Headings and accents */
+h1,
+h2,
+h3 {
+    color: #f0e8f7;
 }
 
-p, li { color: #b7c4d2; }
+h1 em,
+.section-heading h2 span,
+.brand,
+.eyebrow,
+.terminal-tag {
+    color: #c084fc;
+}
 
-.brand { color: var(--accent); }
+.eyebrow.small {
+    color: #b79acb;
+}
 
+/* Terminal panel */
+.terminal {
+    background: linear-gradient(145deg, #21152d, #100a17);
+    border-color: #68458a;
+    box-shadow: 0 24px 60px #0007, 7px 7px 0 rgba(147,51,234,.12);
+}
+
+.terminal-top,
+.terminal-bottom {
+    background: #21152d;
+    border-color: #49345f;
+}
+
+.terminal-content {
+    color: #d8c0f2;
+}
+
+.terminal-content p {
+    color: #b79acb;
+}
+
+.terminal-content p b,
+.caret {
+    color: #c084fc;
+}
+
+/* Buttons */
+.primary {
+    background: #c084fc;
+    border-color: #c084fc;
+    color: #160d20;
+}
+
+.primary:hover {
+    background: #d8b4fe;
+}
+
+.secondary {
+    border-color: #68458a;
+    color: #e0b7ff;
+}
+
+/* Panels and report cards */
+.report-card,
+.cert-card {
+    background: linear-gradient(145deg, #21152d, #120c19);
+    border-color: #49345f;
+}
+
+.report-card:hover {
+    border-color: #c084fc;
+    box-shadow: 0 13px 30px rgba(147,51,234,.12);
+}
+
+.report-art {
+    background:
+        linear-gradient(135deg, rgba(192,132,252,.13), transparent 60%),
+        repeating-linear-gradient(135deg, rgba(192,132,252,.035) 0 1px, transparent 1px 9px),
+        #171020;
+    border-color: #49345f;
+}
+
+.report-meta,
+.report-link a,
+.cert-card > span {
+    color: #c084fc;
+}
+
+/* Navigation and dividers */
+.toc {
+    border-color: #68458a;
+}
+
+.toc strong,
+.toc a:hover {
+    color: #c084fc;
+}
+
+.report-content section,
+.count-line,
+.about-details div,
 .footer {
-    border-top: 1px solid var(--border);
-    padding: 30px 0;
-    color: var(--muted);
+    border-color: #49345f;
+}
+
+/* Callouts and findings */
+.callout,
+.finding {
+    background: #171020;
+    border-color: #49345f;
 }
 
 .callout {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 8px;
-    padding: 20px;
-    margin: 25px 0;
+    border-left-color: #c084fc;
 }
 
-.muted-note { color: var(--muted); }
-
-section { margin-bottom: 45px; }
-
-pre, code {
-    background: #111a25;
-    color: #8affc5;
-    border-radius: 6px;
+.severity {
+    border-color: #68458a;
 }
 
-pre {
-    padding: 20px;
-    overflow-x: auto;
-    border: 1px solid var(--border);
+/* Code blocks */
+pre,
+code {
+    background: #171020;
+    color: #d8b4fe;
+    border-color: #49345f;
 }
 
-code { padding: 2px 5px; }
-
-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 9px;
-    border: 1px solid var(--border);
+/* Evidence gallery */
+.evidence-grid figure {
+    background: #171020;
+    border-color: #49345f;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
+.evidence-grid img {
+    background: #090711;
+    border-color: #49345f;
 }
 
-th, td {
-    border-bottom: 1px solid var(--border);
-    padding: 12px;
-    text-align: left;
+.evidence-grid figcaption {
+    color: #b79acb;
 }
 
-th {
-    color: var(--accent);
-    background: var(--surface);
+/* Contact and footer */
+.contact {
+    background: linear-gradient(110deg, #21152d, #120c19);
+    border-color: #68458a;
 }
 
+.footer {
+    color: #9582a5;
+}
+
+/* Selection */
 ::selection {
-    background: var(--accent);
-    color: #07110c;
+    background: #c084fc;
+    color: #160d20;
 }
 
-/* Keep report content readable on narrow screens */
-@media (max-width: 700px) {
-    main { padding-top: 32px; }
-    h1 { font-size: 2.2rem; }
-    table { display: block; overflow-x: auto; }
+/* Mobile */
+@media(max-width:650px) {
+    .topbar {
+        background: rgba(9,7,17,.97);
+    }
 }
